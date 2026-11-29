@@ -68,7 +68,7 @@ export default function SimulateCostDialog({ open, onOpenChange }: Props) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[560px]">
+      <DialogContent className="max-w-[min(35rem,calc(100vw-2rem))]">
         <DialogHeader>
           <DialogTitle>Simular custo</DialogTitle>
         </DialogHeader>

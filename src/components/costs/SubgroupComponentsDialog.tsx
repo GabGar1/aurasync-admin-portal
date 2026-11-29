@@ -102,7 +102,7 @@ export default function SubgroupComponentsDialog({ open, onOpenChange, subgroup 
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[720px]">
+      <DialogContent className="max-w-[min(45rem,calc(100vw-2rem))]">
         <DialogHeader>
           <DialogTitle>Componentes do subgrupo</DialogTitle>
         </DialogHeader>

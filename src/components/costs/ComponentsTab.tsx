@@ -89,8 +89,8 @@ export default function ComponentsTab() {
 
   return (
     <div className="flex flex-col space-y-6">
-      <div className="flex flex-col sm:flex-row gap-4 shrink-0">
-        <div className="relative flex-1">
+      <div className="row-fluid shrink-0">
+        <div className="relative min-w-0 flex-[1_1_16rem]">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
             placeholder="Pesquisar componente..."
@@ -103,7 +103,7 @@ export default function ComponentsTab() {
           value={filter?.is_active === undefined ? 'all' : String(filter.is_active)}
           onValueChange={(value) => changeFilter(value === 'all' ? undefined : { is_active: value === 'true' })}
         >
-          <SelectTrigger className="w-[160px]">
+          <SelectTrigger className="min-w-[9rem] flex-[0_1_11rem]">
             <SelectValue placeholder="Situação" />
           </SelectTrigger>
           <SelectContent>

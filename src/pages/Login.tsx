@@ -67,15 +67,16 @@ export default function Login() {
   };
 
   return (
-    <div className="grid h-full overflow-y-auto bg-background lg:grid-cols-2">
-      {/* Brand panel (desktop) */}
-      <aside className="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-primary to-[hsl(285_45%_42%)] p-10 text-primary-foreground lg:flex">
+    <div className="login-root h-full overflow-y-auto bg-background">
+    <div className="login-grid">
+      {/* Brand panel: shown beside the form while there is room for both */}
+      <aside className="login-brand relative flex-col justify-between overflow-hidden bg-gradient-to-br from-primary to-[hsl(285_45%_42%)] text-primary-foreground" style={{ padding: 'clamp(1.5rem, 4vw, 3.5rem)' }}>
         <div className="flex items-center gap-3">
           <img src="/brand/logo-mark.png" alt="" className="h-10 w-10 rounded-lg bg-white/90 p-1" />
           <span className="text-xl font-semibold tracking-tight">AuraSync</span>
         </div>
         <div className="max-w-md space-y-5">
-          <h2 className="text-3xl font-semibold leading-tight">A gestão da sua loja Nuvemshop em um só lugar.</h2>
+          <h2 className="font-semibold leading-tight" style={{ fontSize: 'clamp(1.5rem, 1rem + 1.6vw, 2.5rem)' }}>A gestão da sua loja Nuvemshop em um só lugar.</h2>
           <ul className="space-y-3 text-sm text-primary-foreground/90">
             <li>Pedidos e estoque sincronizados com a loja em tempo real.</li>
             <li>Custo e lucro de cada venda, inclusive as feitas em feiras.</li>
@@ -87,11 +88,11 @@ export default function Login() {
       </aside>
 
       {/* Form */}
-      <main className="flex items-center justify-center p-6 motion-safe:animate-fade-in-up">
+      <main className="flex items-center justify-center motion-safe:animate-fade-in-up" style={{ padding: 'var(--space-page)' }}>
         <div className="w-full max-w-sm space-y-8">
-          <div className="space-y-2 text-center lg:text-left">
-            <img src="/brand/logo-mark.png" alt="" className="mx-auto h-12 w-12 lg:hidden" />
-            <h1 className="text-2xl font-semibold tracking-tight">Entrar no AuraSync</h1>
+          <div className="login-heading space-y-2 text-center">
+            <img src="/brand/logo-mark.png" alt="" className="login-compact-logo mx-auto h-12 w-12" />
+            <h1 className="page-title font-semibold tracking-tight">Entrar no AuraSync</h1>
             <p className="text-sm text-muted-foreground">Use o e-mail e a senha cadastrados pelo administrador.</p>
           </div>
           <Form {...form}>
@@ -162,6 +163,7 @@ export default function Login() {
           </Form>
         </div>
       </main>
+    </div>
     </div>
   );
 }

@@ -26,18 +26,19 @@ export default function RevenueChart({ data, period, isLoading }: RevenueChartPr
   const hasSales = (data ?? []).some((d) => d.revenue > 0);
 
   return (
-    <Card className="col-span-1 lg:col-span-2">
+    <Card className="col-span-full">
       <CardHeader>
         <CardTitle>Receita ao longo do tempo</CardTitle>
         <CardDescription>{weekly ? 'Por semana (períodos longos)' : 'Por dia'}, dias sem venda aparecem zerados</CardDescription>
       </CardHeader>
       <CardContent>
         {isLoading ? (
-          <Skeleton className="h-[280px] w-full" />
+          <Skeleton className="chart-box w-full" />
         ) : !hasSales ? (
           <p className="py-16 text-center text-muted-foreground">Nenhuma venda no período</p>
         ) : (
-          <ResponsiveContainer width="100%" height={280}>
+          <div className="chart-box">
+          <ResponsiveContainer width="100%" height="100%">
             <BarChart data={series} margin={{ left: 8, right: 8 }}>
               <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" />
               <XAxis
@@ -47,7 +48,7 @@ export default function RevenueChart({ data, period, isLoading }: RevenueChartPr
                 stroke="hsl(var(--muted-foreground))"
                 minTickGap={16}
               />
-              <YAxis tickFormatter={compactCurrency} fontSize={12} stroke="hsl(var(--muted-foreground))" width={72} />
+              <YAxis tickFormatter={compactCurrency} fontSize={12} stroke="hsl(var(--muted-foreground))" width={84} />
               <Tooltip
                 cursor={{ fill: 'hsl(var(--accent))' }}
                 contentStyle={{ background: 'hsl(var(--popover))', border: '1px solid hsl(var(--border))', borderRadius: 8 }}
@@ -58,6 +59,7 @@ export default function RevenueChart({ data, period, isLoading }: RevenueChartPr
               <Bar dataKey="revenue" fill="hsl(var(--primary))" radius={[3, 3, 0, 0]} maxBarSize={28} />
             </BarChart>
           </ResponsiveContainer>
+          </div>
         )}
       </CardContent>
     </Card>

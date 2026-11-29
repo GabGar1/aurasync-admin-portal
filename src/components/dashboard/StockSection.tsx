@@ -18,17 +18,17 @@ export default function StockSection({ data, isLoading }: StockSectionProps) {
           Situação de hoje: não depende do período escolhido acima. "Sem vendas" olha os últimos 30 dias; "estoque parado", os últimos 90.
         </p>
       </div>
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid-fluid [--min:26rem]">
         {/* Low Stock */}
         <Card>
           <CardHeader><CardTitle>Estoque baixo</CardTitle></CardHeader>
           <CardContent>
-            {isLoading ? <Skeleton className="h-[200px]" /> : !data?.low_stock?.length ? (
+            {isLoading ? <Skeleton className="chart-box-sm" /> : !data?.low_stock?.length ? (
               <div className="flex items-center justify-center py-8">
                 <Badge variant="default" className="bg-success-soft text-success-soft-foreground hover:bg-success-soft">Todos os estoques saudáveis</Badge>
               </div>
             ) : (
-              <div className="max-h-[300px] overflow-y-auto">
+              <div className="panel-scroll">
                 <Table>
                   <TableHeader>
                     <TableRow>
@@ -65,8 +65,8 @@ export default function StockSection({ data, isLoading }: StockSectionProps) {
         <Card>
           <CardHeader><CardTitle>Sem vendas (30 dias)</CardTitle></CardHeader>
           <CardContent>
-            {isLoading ? <Skeleton className="h-[200px]" /> : !data?.no_sales_30d?.length ? <p className="text-muted-foreground text-center py-8">Nenhum produto</p> : (
-              <div className="max-h-[300px] overflow-y-auto">
+            {isLoading ? <Skeleton className="chart-box-sm" /> : !data?.no_sales_30d?.length ? <p className="text-muted-foreground text-center py-8">Nenhum produto</p> : (
+              <div className="panel-scroll">
                 <Table>
                   <TableHeader>
                     <TableRow>
@@ -92,8 +92,8 @@ export default function StockSection({ data, isLoading }: StockSectionProps) {
         <Card>
           <CardHeader><CardTitle>Taxa de giro</CardTitle></CardHeader>
           <CardContent>
-            {isLoading ? <Skeleton className="h-[200px]" /> : !data?.turnover_rate?.length ? <p className="text-muted-foreground text-center py-8">Sem dados</p> : (
-              <div className="max-h-[300px] overflow-y-auto">
+            {isLoading ? <Skeleton className="chart-box-sm" /> : !data?.turnover_rate?.length ? <p className="text-muted-foreground text-center py-8">Sem dados</p> : (
+              <div className="panel-scroll">
                 <Table>
                   <TableHeader>
                     <TableRow>
@@ -126,11 +126,11 @@ export default function StockSection({ data, isLoading }: StockSectionProps) {
         </Card>
 
         {/* Dead Stock */}
-        <Card className="lg:col-span-2">
+        <Card className="col-span-full">
           <CardHeader><CardTitle>Estoque parado (90+ dias sem venda)</CardTitle></CardHeader>
           <CardContent>
-            {isLoading ? <Skeleton className="h-[200px]" /> : !data?.dead_stock?.length ? <p className="text-muted-foreground text-center py-8">Nenhum produto</p> : (
-              <div className="max-h-[300px] overflow-y-auto">
+            {isLoading ? <Skeleton className="chart-box-sm" /> : !data?.dead_stock?.length ? <p className="text-muted-foreground text-center py-8">Nenhum produto</p> : (
+              <div className="panel-scroll">
                 <Table>
                   <TableHeader>
                     <TableRow>

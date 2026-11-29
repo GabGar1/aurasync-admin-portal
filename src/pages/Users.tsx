@@ -162,7 +162,7 @@ export default function Users() {
   }
 
   return (
-    <div className="flex flex-col space-y-6 p-4 motion-safe:animate-fade-in-up sm:p-6">
+    <div className="page-shell motion-safe:animate-fade-in-up">
       <PageHeader
         title="Usuários"
         description="Quem acessa o AuraSync e com qual função"
@@ -174,8 +174,8 @@ export default function Users() {
         ) : null}
       />
 
-      <div className="flex flex-col gap-3 sm:flex-row">
-        <div className="relative flex-1">
+      <div className="row-fluid">
+        <div className="relative min-w-0 flex-[1_1_16rem]">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
             placeholder="Pesquisar por nome ou e-mail..."
@@ -189,7 +189,7 @@ export default function Users() {
           value={roleFilter}
           onValueChange={(value) => { changeFilter(value === 'all' ? undefined : { role: value }); }}
         >
-          <SelectTrigger className="sm:w-[200px]" aria-label="Filtrar por função">
+          <SelectTrigger className="min-w-[10rem] flex-[0_1_14rem]" aria-label="Filtrar por função">
             <SelectValue placeholder="Filtrar por função" />
           </SelectTrigger>
           <SelectContent>
@@ -228,7 +228,7 @@ export default function Users() {
       ) : (
         <>
           {/* Phones: cards */}
-          <ul className="space-y-2 md:hidden" aria-label="Usuários">
+          <ul className="when-narrow space-y-2" aria-label="Usuários">
             {isLoading
               ? Array.from({ length: 5 }).map((_, i) => <li key={i}><Skeleton className="h-20 w-full rounded-lg" /></li>)
               : users.map((user) => (
@@ -254,7 +254,7 @@ export default function Users() {
               ))}
           </ul>
 
-          <Table className="hidden table-fixed md:table">
+          <Table className="when-wide table-fixed">
             <TableHeader className="sticky top-0 z-10 bg-background">
               <TableRow>
                 <TableHead>Nome</TableHead>

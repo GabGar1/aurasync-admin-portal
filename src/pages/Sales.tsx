@@ -117,14 +117,15 @@ export default function Sales() {
   }
 
   return (
-    <div className="flex flex-col space-y-6 p-4 motion-safe:animate-fade-in-up sm:p-6">
+    <div className="page-shell motion-safe:animate-fade-in-up">
       <PageHeader title="Venda externa" description="Registre vendas feitas fora da loja online, como em feiras e no WhatsApp" />
 
       <form
         onSubmit={form.handleSubmit((values) => createMutation.mutate(values))}
-        className="grid w-full max-w-6xl items-start gap-6 lg:grid-cols-[minmax(0,1fr)_320px]"
+        className="row-fluid w-full max-w-6xl items-start"
       >
-        <div className="min-w-0 space-y-6">
+        {/* The form takes the room; the summary sits beside it while it fits, then below it. */}
+        <div className="min-w-0 flex-[999_1_32rem] space-y-6">
         <div className="space-y-4 rounded-lg border bg-card p-4">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">Cliente</h3>
@@ -139,7 +140,7 @@ export default function Sales() {
               form.setValue('customer_email', customer.email ?? '');
             }}
           />
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid-fluid [--min:14rem]">
             <div className="space-y-2">
               <Label htmlFor="sale-customer-name">Nome *</Label>
               <Input
@@ -192,7 +193,7 @@ export default function Sales() {
                 <p className="text-sm text-destructive">{form.formState.errors.items[index].variant_id.message}</p>
               ) : null}
               <div className="flex gap-2">
-                <div className="w-32 sm:w-40">
+                <div className="w-[clamp(7rem,28%,10rem)]">
                   <Label>Preço (R$)</Label>
                   <Input
                     type="number"
@@ -242,7 +243,7 @@ export default function Sales() {
 
         <div className="space-y-4 rounded-lg border bg-card p-4">
           <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">Pagamento e frete</h3>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid-fluid [--min:14rem]">
             <div className="space-y-2">
               <Label>Forma de pagamento</Label>
               <Select value={form.watch('payment_method')} onValueChange={(value) => form.setValue('payment_method', value)}>
@@ -259,7 +260,7 @@ export default function Sales() {
               <Input id="sale-gateway" placeholder="Ex: Mercado Pago" {...form.register('gateway')} />
             </div>
           </div>
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid-fluid [--min:10rem]">
             <div className="space-y-2">
               <Label htmlFor="sale-discount">Desconto (R$)</Label>
               <Input id="sale-discount" type="number" step="0.01" min="0" placeholder="0,00" {...form.register('discount_amount')} />
@@ -280,7 +281,7 @@ export default function Sales() {
               </Select>
             </div>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid-fluid [--min:14rem]">
             <div className="space-y-2">
               <Label htmlFor="sale-shipping-owner">Frete pago pela loja (R$)</Label>
               <Input id="sale-shipping-owner" type="number" step="0.01" min="0" placeholder="0,00" {...form.register('shipping_cost_owner')} />
@@ -301,6 +302,7 @@ export default function Sales() {
         </div>
         </div>
 
+        <div className="min-w-0 flex-[1_1_18rem] self-stretch">
         <SaleSummary
           ready={isPreviewable(livePayload)}
           loading={preview.isFetching}
@@ -313,6 +315,7 @@ export default function Sales() {
             </Button>
           }
         />
+        </div>
       </form>
 
       <CreateCustomerDialog

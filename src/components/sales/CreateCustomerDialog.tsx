@@ -53,7 +53,7 @@ export default function CreateCustomerDialog({ open, onOpenChange, onCreated }: 
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="max-w-[min(28rem,calc(100vw-2rem))]">
         <DialogHeader>
           <DialogTitle>Adicionar cliente</DialogTitle>
           <DialogDescription>Cadastre um novo cliente para usar nesta venda.</DialogDescription>

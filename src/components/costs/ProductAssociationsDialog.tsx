@@ -115,7 +115,7 @@ export default function ProductAssociationsDialog({ open, onOpenChange }: Props)
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[640px]">
+      <DialogContent className="max-w-[min(40rem,calc(100vw-2rem))]">
         <DialogHeader>
           <DialogTitle>Associações de componentes</DialogTitle>
         </DialogHeader>

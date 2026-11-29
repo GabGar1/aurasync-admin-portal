@@ -105,7 +105,7 @@ export default function CostComponentFormDialog({ open, onOpenChange, component,
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[520px]">
+      <DialogContent className="max-w-[min(32.5rem,calc(100vw-2rem))]">
         <DialogHeader>
           <DialogTitle>{component ? 'Editar componente de custo' : 'Novo componente de custo'}</DialogTitle>
         </DialogHeader>

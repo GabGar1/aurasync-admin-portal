@@ -13,7 +13,7 @@ interface Props {
 export default function SaleResultDialog({ open, onOpenChange, sale }: Props) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[480px]">
+      <DialogContent className="max-w-[min(30rem,calc(100vw-2rem))]">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <BadgeCheck className="h-5 w-5 text-success" />

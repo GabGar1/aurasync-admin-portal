@@ -41,7 +41,7 @@ export default function Customers() {
   }
 
   return (
-    <div className="flex flex-col space-y-6 p-4 motion-safe:animate-fade-in-up sm:p-6">
+    <div className="page-shell motion-safe:animate-fade-in-up">
       <PageHeader
         title="Clientes"
         description="Base de clientes montada a partir dos pedidos"
@@ -87,7 +87,7 @@ export default function Customers() {
           </div>
         ) : (
           <>
-          <ul className="space-y-2 md:hidden" aria-label="Clientes">
+          <ul className="when-narrow space-y-2" aria-label="Clientes">
             {customers.map((customer) => (
               <li key={customer.id}>
                 <button
@@ -109,7 +109,7 @@ export default function Customers() {
               </li>
             ))}
           </ul>
-          <Table className="hidden table-fixed md:table">
+          <Table className="when-wide table-fixed">
             <TableHeader>
               <TableRow>
                 <TableHead className="w-[22%]">Nome</TableHead>
