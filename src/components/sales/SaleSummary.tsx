@@ -27,7 +27,7 @@ function Row({ label, value, strong, className }: { label: string; value: string
 /** Live summary: what the sale totals, costs and earns before it is registered. */
 export function SaleSummary({ preview, ready, loading, error, action }: SaleSummaryProps) {
   return (
-    <Card className="lg:sticky lg:top-20">
+    <Card className="sticky top-20">
       <CardHeader className="flex-row items-center justify-between space-y-0">
         <CardTitle>Resumo da venda</CardTitle>
         {loading ? <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" aria-label="Calculando" /> : null}

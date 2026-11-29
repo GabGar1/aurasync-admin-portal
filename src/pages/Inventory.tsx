@@ -87,7 +87,7 @@ export default function Inventory() {
   const hasFilters = typeFilter !== 'all' || !!debouncedSearch;
 
   return (
-    <div className="flex flex-col space-y-6 p-4 motion-safe:animate-fade-in-up sm:p-6">
+    <div className="page-shell motion-safe:animate-fade-in-up">
       <PageHeader
         title="Inventário"
         description="Cada entrada e saída de estoque: vendas, cancelamentos e ajustes manuais"
@@ -99,14 +99,14 @@ export default function Inventory() {
         ) : null}
       />
 
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid-fluid [--min:13rem]">
         <SummaryCard icon={ArrowDownLeft} label="Unidades que entraram" value={isLoading ? '…' : `+${data?.summary?.entries ?? 0}`} tone="text-success" />
         <SummaryCard icon={ArrowUpRight} label="Unidades que saíram" value={isLoading ? '…' : `−${data?.summary?.exits ?? 0}`} tone="text-destructive" />
         <SummaryCard icon={ListOrdered} label="Movimentações" value={isLoading ? '…' : String(data?.summary?.movements ?? 0)} />
       </div>
 
-      <div className="flex flex-col gap-3 sm:flex-row">
-        <div className="relative flex-1">
+      <div className="row-fluid">
+        <div className="relative min-w-0 flex-[1_1_16rem]">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             placeholder="Pesquisar por produto ou SKU..."
@@ -117,7 +117,7 @@ export default function Inventory() {
           />
         </div>
         <Select value={typeFilter} onValueChange={(value) => changeFilter(value === 'all' ? undefined : { type: value })}>
-          <SelectTrigger className="sm:w-[220px]" aria-label="Filtrar por tipo">
+          <SelectTrigger className="min-w-[10rem] flex-[0_1_15rem]" aria-label="Filtrar por tipo">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -147,7 +147,7 @@ export default function Inventory() {
         </div>
       ) : (
         <>
-          <ul className="space-y-2 md:hidden" aria-label="Movimentações">
+          <ul className="when-narrow space-y-2" aria-label="Movimentações">
             {isLoading
               ? Array.from({ length: 5 }).map((_, i) => <li key={i}><Skeleton className="h-16 w-full rounded-lg" /></li>)
               : transactions.map((t) => (
@@ -164,15 +164,15 @@ export default function Inventory() {
               ))}
           </ul>
 
-          <Table className="hidden md:table">
+          <Table className="when-wide">
             <TableHeader>
               <TableRow>
-                <TableHead className="w-[18%]">Data</TableHead>
+                <TableHead>Data</TableHead>
                 <TableHead>Produto</TableHead>
-                <TableHead className="w-[14%]">SKU</TableHead>
-                <TableHead className="w-[16%]">Tipo</TableHead>
-                <TableHead className="w-[12%] text-right">Quantidade</TableHead>
-                <TableHead className="w-[12%]">Pedido</TableHead>
+                <TableHead>SKU</TableHead>
+                <TableHead>Tipo</TableHead>
+                <TableHead className="text-right">Quantidade</TableHead>
+                <TableHead>Pedido</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -186,13 +186,13 @@ export default function Inventory() {
                 transactions.map((t) => (
                   <TableRow key={t.id}>
                     <TableCell className="py-2.5 tabular-nums">{formatDateTime(t.created_at)}</TableCell>
-                    <TableCell className="py-2.5"><div className="truncate font-medium">{productLabel(t)}</div></TableCell>
-                    <TableCell className="py-2.5 font-mono text-xs">{t.sku || '-'}</TableCell>
-                    <TableCell className="py-2.5"><StatusBadge {...inventoryTypeBadge(t.type)} /></TableCell>
+                    <TableCell className="py-2.5 font-medium">{productLabel(t)}</TableCell>
+                    <TableCell className="whitespace-nowrap py-2.5 font-mono text-xs">{t.sku || '-'}</TableCell>
+                    <TableCell className="whitespace-nowrap py-2.5"><StatusBadge {...inventoryTypeBadge(t.type)} /></TableCell>
                     <TableCell className={`py-2.5 text-right font-semibold tabular-nums ${t.quantity_changed < 0 ? 'text-destructive' : 'text-success'}`}>
                       {t.quantity_changed > 0 ? `+${t.quantity_changed}` : t.quantity_changed}
                     </TableCell>
-                    <TableCell className="py-2.5 font-mono text-xs">{t.order_id ? `#${t.order_id.slice(0, 8)}` : '-'}</TableCell>
+                    <TableCell className="whitespace-nowrap py-2.5 font-mono text-xs">{t.order_id ?`#${t.order_id.slice(0, 8)}` : '-'}</TableCell>
                   </TableRow>
                 ))
               )}

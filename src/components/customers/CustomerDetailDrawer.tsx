@@ -37,7 +37,7 @@ export default function CustomerDetailDrawer({ open, onOpenChange, customer }: P
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side="right" className="w-full overflow-y-auto sm:max-w-xl">
+      <SheetContent side="right" className="w-[var(--sheet-w)] max-w-none overflow-y-auto sm:max-w-none">
         {customer ? (
           <>
             <SheetHeader>

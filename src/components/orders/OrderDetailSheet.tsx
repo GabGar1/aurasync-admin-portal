@@ -44,7 +44,7 @@ export function OrderDetailSheet({ order, open, onOpenChange, canManage, updatin
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side="right" className="w-full overflow-y-auto sm:max-w-xl">
+      <SheetContent side="right" className="w-[var(--sheet-w)] max-w-none overflow-y-auto sm:max-w-none">
         {order && status ? (
           <>
             <SheetHeader className="space-y-2 text-left">
@@ -104,7 +104,7 @@ export function OrderDetailSheet({ order, open, onOpenChange, canManage, updatin
                 <OrderFinancialSummary order={order} />
               </Section>
 
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid-fluid [--min:14rem]">
                 <Section title="Cliente">
                   <OrderCustomerInfo customer_name={order.customer_name} customer_email={order.customer_email} />
                 </Section>
@@ -149,7 +149,7 @@ export function OrderDetailSheet({ order, open, onOpenChange, canManage, updatin
               ) : null}
 
               {canManage && isEditableLocally(order) ? (
-                <div className="flex flex-col gap-2 border-t pt-4 sm:flex-row">
+                <div className="row-fluid border-t pt-4">
                   <Select
                     value={order.status}
                     disabled={updating}

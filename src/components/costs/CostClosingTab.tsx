@@ -63,9 +63,9 @@ export default function CostClosingTab() {
         </CardHeader>
         <CardContent className="space-y-3">
           {admin ? (
-            <div className="flex flex-col gap-3 sm:flex-row">
+            <div className="row-fluid">
               <Select value={month} onValueChange={setMonth}>
-                <SelectTrigger className="sm:max-w-[240px]" aria-label="Mês a fechar">
+                <SelectTrigger className="min-w-[10rem] flex-[0_1_15rem]" aria-label="Mês a fechar">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -98,7 +98,7 @@ export default function CostClosingTab() {
             <CardDescription>Resultado do fechamento que você acabou de fazer</CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="grid-fluid [--min:10rem]">
               {[['Pedidos', lastResult.orders], ['Produtos vendidos', lastResult.products], ['Rateios gerados', lastResult.allocations]].map(([label, value]) => (
                 <div key={label as string} className="rounded-lg border p-4">
                   <p className="text-sm text-muted-foreground">{label}</p>

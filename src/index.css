@@ -127,14 +127,138 @@
   * {
     @apply border-border;
   }
+  /*
+   * The app always fills the window exactly: dvh follows the real visible height
+   * (it changes when a mobile browser bar shows/hides or the window is resized).
+   * The content scrolls inside <main>, so the menu and the content share one height.
+   */
   html, body, #root {
     height: 100%;
+    height: 100dvh;
     overflow: hidden;
   }
   body {
     @apply bg-background text-foreground antialiased;
     font-family: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     font-feature-settings: 'cv11', 'ss01';
+  }
+}
+
+/*
+ * Fluid sizing: sizes follow the window continuously (clamp of vw/dvh) instead of
+ * jumping at breakpoints. min/max keep them readable at the extremes.
+ */
+@layer base {
+  :root {
+    --space-page: clamp(1rem, 0.55rem + 1.8vw, 2.25rem);
+    --space-section: clamp(1rem, 0.75rem + 1vw, 1.75rem);
+    --space-gap: clamp(0.75rem, 0.55rem + 0.8vw, 1.25rem);
+    --text-page-title: clamp(1.375rem, 1.1rem + 1vw, 1.875rem);
+    /* Charts take a share of the window height. */
+    --chart-h: clamp(12rem, 34dvh, 26rem);
+    --chart-h-sm: clamp(10rem, 26dvh, 20rem);
+    /* Lists inside cards scroll after a share of the window height. */
+    --panel-max-h: clamp(14rem, 42dvh, 32rem);
+    /* Side panels never exceed the window. */
+    --sheet-w: min(100vw, clamp(32rem, 54vw, 58rem));
+  }
+}
+
+@layer components {
+  /* Page container: fluid padding and spacing between blocks. */
+  .page-shell {
+    @apply flex flex-col;
+    padding: var(--space-page);
+    gap: var(--space-section);
+  }
+
+  .page-title {
+    font-size: var(--text-page-title);
+    line-height: 1.15;
+  }
+
+  /*
+   * Grid that fits as many columns as there is room for, each at least --min wide.
+   * No breakpoints: columns appear and disappear as the available width changes.
+   * Set the minimum per use: class="grid-fluid [--min:16rem]".
+   */
+  .grid-fluid {
+    display: grid;
+    gap: var(--space-gap);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--min, 16rem)), 1fr));
+  }
+
+  /* Row of controls that wraps naturally; children set their own flex-basis. */
+  .row-fluid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-gap);
+    align-items: flex-end;
+  }
+
+  /*
+   * Lists that switch between table and cards depending on the width the content
+   * really has (container query on <main>, not the device width): the menu
+   * opening or closing changes it too.
+   */
+  .content-area {
+    container-type: inline-size;
+    container-name: content;
+  }
+  .when-wide {
+    display: none;
+  }
+  .when-narrow {
+    display: block;
+  }
+  @container content (min-width: 46rem) {
+    .when-wide {
+      display: block;
+    }
+    table.when-wide {
+      display: table;
+    }
+    .when-narrow {
+      display: none;
+    }
+  }
+
+  .chart-box {
+    height: var(--chart-h);
+  }
+  .chart-box-sm {
+    height: var(--chart-h-sm);
+  }
+  .panel-scroll {
+    max-height: var(--panel-max-h);
+    overflow-y: auto;
+  }
+
+  /* Login: brand panel beside the form only while the window has room for both */
+  .login-root {
+    container-type: inline-size;
+    container-name: login;
+  }
+  .login-grid {
+    display: grid;
+    min-height: 100%;
+  }
+  .login-brand {
+    display: none;
+  }
+  @container login (min-width: 60rem) {
+    .login-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .login-brand {
+      display: flex;
+    }
+    .login-compact-logo {
+      display: none;
+    }
+    .login-heading {
+      text-align: left;
+    }
   }
 }
 

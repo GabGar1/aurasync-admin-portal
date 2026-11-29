@@ -8,11 +8,11 @@ import { CostFlowGuide } from '@/components/costs/CostFlowGuide';
 
 export default function Costs() {
   return (
-    <div className="flex flex-col space-y-6 p-4 motion-safe:animate-fade-in-up sm:p-6">
+    <div className="page-shell motion-safe:animate-fade-in-up">
       <PageHeader title="Custos" description="Como o AuraSync calcula o custo e o lucro de cada venda" />
       <CostFlowGuide />
       <Tabs defaultValue="components" className="w-full">
-        <TabsList className="h-auto w-full flex-wrap justify-start sm:w-auto">
+        <TabsList className="h-auto max-w-full flex-wrap justify-start">
           <TabsTrigger value="components">Componentes</TabsTrigger>
           <TabsTrigger value="subgroups">Subgrupos</TabsTrigger>
           <TabsTrigger value="credit-fee">Taxa de crédito</TabsTrigger>

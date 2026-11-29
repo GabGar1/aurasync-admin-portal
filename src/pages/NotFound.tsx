@@ -21,7 +21,7 @@ const NotFound = () => {
         <p className="mt-2 text-sm text-muted-foreground">
           O endereço <code className="rounded bg-muted px-1.5 py-0.5 text-xs">{location.pathname}</code> não existe ou foi movido.
         </p>
-        <div className="mt-6 flex flex-col justify-center gap-2 sm:flex-row">
+        <div className="mt-6 row-fluid justify-center">
           <Button variant="outline" onClick={() => navigate(-1)}>
             <ArrowLeft className="mr-2 h-4 w-4" />
             Voltar

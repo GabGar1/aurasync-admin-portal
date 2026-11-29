@@ -144,7 +144,7 @@ export default function Products() {
   const hasFilters = debouncedSearch || category !== "all";
 
   return (
-    <div className="flex flex-col space-y-6 p-4 motion-safe:animate-fade-in-up sm:p-6">
+    <div className="page-shell motion-safe:animate-fade-in-up">
       <PageHeader
         title="Produtos"
         description="Catálogo, variações e estoque (o estoque é controlado pelo AuraSync)"
@@ -156,8 +156,8 @@ export default function Products() {
         ) : null}
       />
 
-      <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
-        <div className="relative flex-1">
+      <div className="row-fluid shrink-0">
+        <div className="relative min-w-0 flex-[1_1_16rem]">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
             placeholder="Pesquisar por nome, SKU ou código..."
@@ -171,7 +171,7 @@ export default function Products() {
           value={category}
           onValueChange={(value) => { changeFilter(value === 'all' ? undefined : { category: value }); }}
         >
-          <SelectTrigger className="sm:w-[210px]" aria-label="Filtrar por categoria">
+          <SelectTrigger className="min-w-[10rem] flex-[0_1_14rem]" aria-label="Filtrar por categoria">
             <SelectValue placeholder="Filtrar por categoria" />
           </SelectTrigger>
           <SelectContent>
@@ -212,7 +212,7 @@ export default function Products() {
           </div>
         ) : (
           // On phones the table scrolls sideways instead of overlapping columns.
-          <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+          <div className="overflow-x-auto">
             <Table className="min-w-[640px] table-fixed">
               <TableHeader className="bg-background">
                 <TableRow>

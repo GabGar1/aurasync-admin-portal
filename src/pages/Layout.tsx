@@ -164,14 +164,14 @@ function AppHeader() {
   const location = useLocation();
   const current = locateSidebarItem(location.pathname);
   return (
-    <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-2 border-b bg-background/85 px-3 backdrop-blur supports-[backdrop-filter]:bg-background/70 sm:px-4">
+    <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-2 border-b bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70" style={{ paddingInline: 'var(--space-page)' }}>
       <SidebarTrigger aria-label="Abrir ou fechar o menu" />
       <Separator orientation="vertical" className="mx-1 h-5" />
       <nav aria-label="Você está em" className="flex min-w-0 items-center gap-1.5 text-sm">
         {current ? (
           <>
-            <span className="hidden text-muted-foreground sm:inline">{current.section}</span>
-            <span className="hidden text-muted-foreground sm:inline">/</span>
+            <span className="truncate text-muted-foreground">{current.section}</span>
+            <span className="text-muted-foreground">/</span>
             <span className="truncate font-medium">{current.item.title}</span>
           </>
         ) : (
@@ -186,10 +186,12 @@ export default function Layout() {
   const [passwordOpen, setPasswordOpen] = useState(false);
 
   return (
-    <SidebarProvider defaultOpen={true} className="h-full">
+    // The shell is exactly one window tall (dvh): the menu and the content always share
+    // the same height and only <main> scrolls, whatever the window size.
+    <SidebarProvider defaultOpen={true} className="h-dvh min-h-0 overflow-hidden">
       <AppSidebar onChangePassword={() => setPasswordOpen(true)} />
-      <SidebarInset className="min-w-0">
-        <main className="flex flex-1 flex-col overflow-y-auto">
+      <SidebarInset className="h-dvh min-h-0 min-w-0 overflow-hidden">
+        <main className="content-area flex min-h-0 flex-1 flex-col overflow-y-auto">
           <AppHeader />
           <Outlet />
         </main>

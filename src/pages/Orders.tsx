@@ -162,7 +162,7 @@ export default function Orders() {
   const cancellingOrder = cancellingId ? orders.find((o) => o.id === cancellingId) ?? null : null;
 
   return (
-    <div className="flex flex-col space-y-6 p-4 motion-safe:animate-fade-in-up sm:p-6">
+    <div className="page-shell motion-safe:animate-fade-in-up">
       <PageHeader
         title="Pedidos"
         description="Pedidos da Nuvemshop e vendas registradas no AuraSync"
@@ -174,8 +174,8 @@ export default function Orders() {
         }
       />
 
-      <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
-        <div className="relative flex-1">
+      <div className="row-fluid shrink-0">
+        <div className="relative min-w-0 flex-[1_1_16rem]">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             placeholder="Pesquisar por cliente ou nº do pedido..."
@@ -189,7 +189,7 @@ export default function Orders() {
           value={fulfillmentFilter}
           onValueChange={(value) => changeFilter(value === 'all' ? undefined : { fulfillment_status: value })}
         >
-          <SelectTrigger className="sm:w-[200px]" aria-label="Filtrar por situação de envio">
+          <SelectTrigger className="min-w-[10rem] flex-[0_1_14rem]" aria-label="Filtrar por situação de envio">
             <SelectValue placeholder="Filtrar por situação" />
           </SelectTrigger>
           <SelectContent>
@@ -224,7 +224,7 @@ export default function Orders() {
       ) : (
         <>
           {/* Phones: one card per order */}
-          <ul className="space-y-2 md:hidden" aria-label="Pedidos">
+          <ul className="when-narrow space-y-2" aria-label="Pedidos">
             {isLoading
               ? Array.from({ length: 5 }).map((_, i) => <li key={i}><Skeleton className="h-20 w-full rounded-lg" /></li>)
               : orders.map((order) => (
@@ -251,7 +251,7 @@ export default function Orders() {
           </ul>
 
           {/* Tablets and up: table */}
-          <div className="hidden md:block">
+          <div className="when-wide">
             <Table className="table-fixed">
               <TableHeader className="sticky top-0 z-10 bg-background">
                 <TableRow>

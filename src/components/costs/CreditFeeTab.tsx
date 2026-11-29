@@ -104,8 +104,8 @@ export default function CreditFeeTab() {
 
   return (
     <div className="flex flex-col space-y-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-        <Alert variant="default" className="border-muted sm:max-w-2xl">
+      <div className="row-fluid items-start justify-between">
+        <Alert variant="default" className="min-w-0 flex-[1_1_28rem] border-muted">
           <Info className="h-4 w-4" />
           <AlertTitle>Taxa da maquininha ou do intermediador por número de parcelas</AlertTitle>
           <AlertDescription>
@@ -187,7 +187,7 @@ export default function CreditFeeTab() {
       </div>
 
       <Dialog open={dialogOpen} onOpenChange={(open) => { if (!open) closeDialog(); }}>
-        <DialogContent className="sm:max-w-[440px]">
+        <DialogContent className="max-w-[min(27.5rem,calc(100vw-2rem))]">
           <DialogHeader>
             <DialogTitle>
               {creating ? 'Nova faixa' : `Editar faixa ${editingTier?.installments === 1 ? '1x (à vista)' : `${editingTier?.installments}x`}`}

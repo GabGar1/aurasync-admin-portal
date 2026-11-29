@@ -74,7 +74,7 @@ export default function DateRangePicker({ range, onRangeChange }: Props) {
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <Button variant="outline" className={cn('w-full justify-start text-left font-normal sm:w-[260px]', !range.from && !range.to && 'text-muted-foreground')}>
+        <Button variant="outline" className={cn('w-[16.25rem] max-w-full justify-start text-left font-normal', !range.from && !range.to && 'text-muted-foreground')}>
           <CalendarIcon className="mr-2 h-4 w-4" />
           {label}
         </Button>

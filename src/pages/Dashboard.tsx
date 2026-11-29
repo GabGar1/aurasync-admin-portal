@@ -20,7 +20,7 @@ export default function Dashboard() {
   const hasError = [orders, marketing, stock].some((q) => q.isError);
 
   return (
-    <div className="flex flex-col space-y-6 p-4 motion-safe:animate-fade-in-up sm:p-6">
+    <div className="page-shell motion-safe:animate-fade-in-up">
       <PageHeader
         title="Painel"
         description="Vendas, marketing e estoque do período"
@@ -51,7 +51,7 @@ export default function Dashboard() {
 
       <KpiCards orders={orders.data} isLoading={isLoadingOrders} />
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid-fluid [--min:26rem]">
         <RevenueChart data={orders.data?.revenue_trend} period={period} isLoading={isLoadingOrders} />
         <OrdersCharts
           byHour={orders.data?.by_hour}

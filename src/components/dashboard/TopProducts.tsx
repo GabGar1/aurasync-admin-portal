@@ -47,7 +47,7 @@ export default function TopProducts({ data, isLoading }: TopProductsProps) {
         ) : !data || data.length === 0 ? (
           <p className="text-muted-foreground text-center py-8">Nenhum dado disponível</p>
         ) : (
-          <div className="max-h-[300px] overflow-y-auto">
+          <div className="panel-scroll">
             <Table>
               <TableHeader>
                 {view === 'product' ? (

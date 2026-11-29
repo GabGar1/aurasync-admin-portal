@@ -51,7 +51,7 @@ export default function SubgroupFormDialog({ open, onOpenChange, subgroup, isPen
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="max-w-[min(28rem,calc(100vw-2rem))]">
         <DialogHeader>
           <DialogTitle>{subgroup ? 'Editar subgrupo' : 'Novo subgrupo'}</DialogTitle>
           <DialogDescription>

@@ -29,14 +29,15 @@ export default function MarketingSection({ data, isLoading }: MarketingSectionPr
   return (
     <div className="space-y-6">
       <h2 className="border-b pb-2 text-lg font-semibold tracking-tight">Marketing</h2>
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid-fluid [--min:26rem]">
         {/* Storefronts */}
         <Card>
           <CardHeader><CardTitle>Vendas por canal</CardTitle></CardHeader>
           <CardContent>
-            {isLoading ? <Skeleton className="h-[200px]" /> : !storefrontData.length ? <p className="text-muted-foreground text-center py-8">Sem dados</p> : (
-              <ResponsiveContainer width="100%" height={Math.max(200, storefrontData.length * 40)}>
-                <BarChart data={storefrontData} layout="vertical" margin={{ left: 80 }}>
+            {isLoading ? <Skeleton className="chart-box-sm" /> : !storefrontData.length ? <p className="text-muted-foreground text-center py-8">Sem dados</p> : (
+              <div className="chart-box-sm">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={storefrontData} layout="vertical" margin={{ left: 8, right: 8 }}>
                   <CartesianGrid strokeDasharray="3 3" />
                   <XAxis type="number" />
                   <YAxis type="category" dataKey="storefront" width={70} tick={{ fontSize: 12 }} />
@@ -44,6 +45,7 @@ export default function MarketingSection({ data, isLoading }: MarketingSectionPr
                   <Bar dataKey="orders" fill="hsl(var(--primary))" radius={[0, 4, 4, 0]} />
                 </BarChart>
               </ResponsiveContainer>
+              </div>
             )}
           </CardContent>
         </Card>
@@ -52,12 +54,13 @@ export default function MarketingSection({ data, isLoading }: MarketingSectionPr
         <Card>
           <CardHeader><CardTitle>Formas de pagamento</CardTitle></CardHeader>
           <CardContent>
-            {isLoading ? <Skeleton className="h-[220px]" /> : !data?.by_payment_method?.length ? <p className="text-muted-foreground text-center py-8">Sem dados</p> : (
+            {isLoading ? <Skeleton className="chart-box-sm" /> : !data?.by_payment_method?.length ? <p className="text-muted-foreground text-center py-8">Sem dados</p> : (
               (() => {
                 const total = data.by_payment_method.reduce((s, e) => s + e.orders, 0);
                 return (
-                  <div className="flex flex-col sm:flex-row items-center gap-6">
-                    <ResponsiveContainer width="100%" height={220} className="sm:!w-[45%]">
+                  <div className="row-fluid items-center">
+                    <div className="chart-box-sm min-w-0 flex-[1_1_12rem]">
+                    <ResponsiveContainer width="100%" height="100%">
                       <PieChart>
                         <Pie
                           data={data.by_payment_method}
@@ -65,8 +68,8 @@ export default function MarketingSection({ data, isLoading }: MarketingSectionPr
                           nameKey="method"
                           cx="50%"
                           cy="50%"
-                          outerRadius={80}
-                          innerRadius={50}
+                          outerRadius="88%"
+                          innerRadius="58%"
                         >
                           {data.by_payment_method.map((entry, i) => (
                             <Cell key={entry.method ?? i} fill={categoricalColors[i % categoricalColors.length]} />
@@ -75,7 +78,8 @@ export default function MarketingSection({ data, isLoading }: MarketingSectionPr
                         <Tooltip formatter={(value: number, name: string) => [`${value} pedidos`, paymentMethodLabel(name)]} />
                       </PieChart>
                     </ResponsiveContainer>
-                    <ul className="flex-1 w-full space-y-2 max-h-[220px] overflow-y-auto">
+                    </div>
+                    <ul className="panel-scroll min-w-0 flex-[1_1_12rem] space-y-2">
                       {data.by_payment_method.map((entry, i) => {
                         const pct = total > 0 ? (entry.orders / total) * 100 : 0;
                         return (
@@ -102,8 +106,8 @@ export default function MarketingSection({ data, isLoading }: MarketingSectionPr
         <Card className="flex flex-col">
           <CardHeader><CardTitle>Campanhas</CardTitle></CardHeader>
           <CardContent className="flex-1 min-h-0">
-            {isLoading ? <Skeleton className="h-[200px]" /> : !data?.by_campaign?.length ? <p className="text-muted-foreground text-center py-8">Sem dados</p> : (
-              <div className="h-full max-h-[300px] overflow-y-auto">
+            {isLoading ? <Skeleton className="chart-box-sm" /> : !data?.by_campaign?.length ? <p className="text-muted-foreground text-center py-8">Sem dados</p> : (
+              <div className="panel-scroll">
                 <Table>
                   <TableHeader>
                     <TableRow>
@@ -136,8 +140,8 @@ export default function MarketingSection({ data, isLoading }: MarketingSectionPr
         <Card>
           <CardHeader><CardTitle>Origem do tráfego (UTM)</CardTitle></CardHeader>
           <CardContent>
-            {isLoading ? <Skeleton className="h-[200px]" /> : !data?.by_source?.length ? <p className="text-muted-foreground text-center py-8">Sem dados</p> : (
-              <div className="max-h-[300px] overflow-y-auto">
+            {isLoading ? <Skeleton className="chart-box-sm" /> : !data?.by_source?.length ? <p className="text-muted-foreground text-center py-8">Sem dados</p> : (
+              <div className="panel-scroll">
                 <Table>
                   <TableHeader>
                     <TableRow>
@@ -164,11 +168,11 @@ export default function MarketingSection({ data, isLoading }: MarketingSectionPr
         </Card>
 
         {/* Provinces */}
-        <Card className="lg:col-span-2">
+        <Card className="col-span-full">
           <CardHeader><CardTitle>Vendas por estado</CardTitle></CardHeader>
           <CardContent>
-            {isLoading ? <Skeleton className="h-[200px]" /> : !data?.by_province?.length ? <p className="text-muted-foreground text-center py-8">Sem dados</p> : (
-              <div className="max-h-[300px] overflow-y-auto">
+            {isLoading ? <Skeleton className="chart-box-sm" /> : !data?.by_province?.length ? <p className="text-muted-foreground text-center py-8">Sem dados</p> : (
+              <div className="panel-scroll">
                 <Table>
                   <TableHeader>
                     <TableRow>

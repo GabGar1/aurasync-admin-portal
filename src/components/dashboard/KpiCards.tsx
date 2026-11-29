@@ -69,7 +69,9 @@ export default function KpiCards({ orders, isLoading }: KpiCardsProps) {
   const repeat = orders?.repeat_customers;
 
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    // Two pairs: 4 in a row, 2×2 or 1 per row depending on the width, never 3 + 1.
+    <div className="grid-fluid [--min:28rem]">
+      <div className="grid-fluid [--min:13rem]">
       <StatCard
         label="Receita"
         isLoading={isLoading}
@@ -104,7 +106,9 @@ export default function KpiCards({ orders, isLoading }: KpiCardsProps) {
           </p>
         ) : null}
       </StatCard>
+      </div>
 
+      <div className="grid-fluid [--min:13rem]">
       <StatCard
         label="Ticket médio"
         isLoading={isLoading}
@@ -122,6 +126,7 @@ export default function KpiCards({ orders, isLoading }: KpiCardsProps) {
           Margem de {marginPercent(current?.margin_percent ?? 0)} sobre a receita líquida, antes dos custos mensais
         </p>
       </StatCard>
+      </div>
     </div>
   );
 }
