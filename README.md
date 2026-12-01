@@ -62,6 +62,14 @@ npm run dev             # http://localhost:8080
 
 Para apontar o painel para outra API (por exemplo, a de demonstração em outra porta): `API_PROXY_TARGET=http://localhost:3401 npm run dev`.
 
+## Deploy (Vercel)
+
+O `vercel.json` já configura o build do Vite, o fallback de rotas para `index.html`, cache dos assets e cabeçalhos de segurança.
+
+- Variável de ambiente: `VITE_API_URL=https://<api>/api`. O WebSocket usa o mesmo host (`wss://<api>`) e o build libera esse host no `connect-src` da CSP.
+- Painel e API precisam estar em subdomínios do mesmo domínio (ex.: `aurasync.dominio` e `aurasync-api.dominio`): o cookie de sessão é `SameSite=Strict`.
+- Na API, `ALLOWED_ORIGINS` deve conter a URL do painel.
+
 ## Qualidade
 
 ```bash
