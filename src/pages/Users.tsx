@@ -162,7 +162,7 @@ export default function Users() {
   }
 
   return (
-    <div className="page-shell motion-safe:animate-fade-in-up">
+    <div className="page-shell page-fill motion-safe:animate-fade-in-up">
       <PageHeader
         title="Usuários"
         description="Quem acessa o AuraSync e com qual função"
@@ -201,6 +201,7 @@ export default function Users() {
         </Select>
       </div>
 
+      <div className="list-frame">
       {isError ? (
         <div className="flex items-center justify-center py-16">
           <Alert variant="destructive" className="w-full max-w-lg">
@@ -255,7 +256,7 @@ export default function Users() {
           </ul>
 
           <Table className="when-wide table-fixed">
-            <TableHeader className="sticky top-0 z-10 bg-background">
+            <TableHeader>
               <TableRow>
                 <TableHead>Nome</TableHead>
                 <TableHead className="w-[22%]">Função</TableHead>
@@ -307,17 +308,18 @@ export default function Users() {
               )}
             </TableBody>
           </Table>
-
-          {data && (
-            <DataTablePagination
-              page={data.page}
-              limit={data.limit}
-              total={data.total}
-              onPageChange={setPage}
-              onLimitChange={changeLimit}
-            />
-          )}
         </>
+      )}
+      </div>
+
+      {data && (
+        <DataTablePagination
+          page={data.page}
+          limit={data.limit}
+          total={data.total}
+          onPageChange={setPage}
+          onLimitChange={changeLimit}
+        />
       )}
 
       <Dialog open={createDialogOpen} onOpenChange={setCreateDialogOpen}>

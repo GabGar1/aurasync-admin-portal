@@ -72,7 +72,9 @@ export default function Login() {
       {/* Brand panel: shown beside the form while there is room for both */}
       <aside className="login-brand relative flex-col justify-between overflow-hidden bg-gradient-to-br from-primary to-[hsl(285_45%_42%)] text-primary-foreground" style={{ padding: 'clamp(1.5rem, 4vw, 3.5rem)' }}>
         <div className="flex items-center gap-3">
-          <img src="/brand/logo-mark.png" alt="" className="h-10 w-10 rounded-lg bg-white/90 p-1" />
+          <span className="flex h-11 items-center rounded-xl bg-white px-2.5 shadow-sm">
+            <img src="/brand/logo-mark.png" alt="" width={41} height={28} className="h-7 w-auto" />
+          </span>
           <span className="text-xl font-semibold tracking-tight">AuraSync</span>
         </div>
         <div className="max-w-md space-y-5">
@@ -91,7 +93,7 @@ export default function Login() {
       <main className="flex items-center justify-center motion-safe:animate-fade-in-up" style={{ padding: 'var(--space-page)' }}>
         <div className="w-full max-w-sm space-y-8">
           <div className="login-heading space-y-2 text-center">
-            <img src="/brand/logo-mark.png" alt="" className="login-compact-logo mx-auto h-12 w-12" />
+            <img src="/brand/logo-mark.png" alt="" width={64} height={44} className="login-compact-logo mx-auto h-11 w-auto" />
             <h1 className="page-title font-semibold tracking-tight">Entrar no AuraSync</h1>
             <p className="text-sm text-muted-foreground">Use o e-mail e a senha cadastrados pelo administrador.</p>
           </div>

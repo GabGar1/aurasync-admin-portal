@@ -48,7 +48,7 @@ function initials(user: User | null): string {
 function BrandMark() {
   return (
     <div className="flex items-center gap-2.5 overflow-hidden">
-      <img src="/brand/logo-mark.png" alt="" className="h-8 w-8 shrink-0" />
+      <img src="/brand/logo-mark.png" alt="" width={41} height={28} className="h-7 w-auto shrink-0 object-contain group-data-[collapsible=icon]:h-6" />
       <span className="truncate text-base font-semibold tracking-tight group-data-[collapsible=icon]:hidden">AuraSync</span>
     </div>
   );
@@ -118,7 +118,7 @@ function AppSidebar({ onChangePassword }: { onChangePassword: () => void }) {
 
   return (
     <Sidebar collapsible="icon">
-      <SidebarHeader className="h-14 justify-center border-b px-3">
+      <SidebarHeader className="h-14 justify-center border-b px-3 group-data-[collapsible=icon]:items-center group-data-[collapsible=icon]:px-1.5">
         <BrandMark />
       </SidebarHeader>
       <SidebarContent>

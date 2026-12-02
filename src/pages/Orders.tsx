@@ -162,7 +162,7 @@ export default function Orders() {
   const cancellingOrder = cancellingId ? orders.find((o) => o.id === cancellingId) ?? null : null;
 
   return (
-    <div className="page-shell motion-safe:animate-fade-in-up">
+    <div className="page-shell page-fill motion-safe:animate-fade-in-up">
       <PageHeader
         title="Pedidos"
         description="Pedidos da Nuvemshop e vendas registradas no AuraSync"
@@ -205,6 +205,7 @@ export default function Orders() {
         {data ? `${data.total} resultado${data.total !== 1 ? 's' : ''}` : ''}
       </p>
 
+      <div className="list-frame">
       {isError ? (
         <div className="flex items-center justify-center py-16">
           <Alert variant="destructive" className="w-full max-w-lg">
@@ -253,7 +254,7 @@ export default function Orders() {
           {/* Tablets and up: table */}
           <div className="when-wide">
             <Table className="table-fixed">
-              <TableHeader className="sticky top-0 z-10 bg-background">
+              <TableHeader>
                 <TableRow>
                   <TableHead className="w-[12%]">Pedido</TableHead>
                   <TableHead>Cliente</TableHead>
@@ -300,6 +301,7 @@ export default function Orders() {
           </div>
         </>
       )}
+      </div>
 
       {data && (
         <DataTablePagination page={data.page} limit={data.limit} total={data.total} onPageChange={setPage} onLimitChange={changeLimit} />
