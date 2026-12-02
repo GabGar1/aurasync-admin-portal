@@ -14,6 +14,7 @@ import type {
   CreditFeeTier, CreditFeeTierUpdate,
   CostClosingInput, CostClosingResponse,
 } from '@/types';
+import type { StockSort } from '@/lib/stock';
 
 const baseURL = import.meta.env.VITE_API_URL || 'http://localhost:3333/api';
 
@@ -143,7 +144,7 @@ export const dashboardApi = {
 };
 
 export const productsApi = {
-  getAll: async (params?: { page?: number; limit?: number; search?: string; category?: string; is_active?: boolean }): Promise<GetProductsResponse> => {
+  getAll: async (params?: { page?: number; limit?: number; search?: string; category?: string; is_active?: boolean; sort?: StockSort }): Promise<GetProductsResponse> => {
     const response = await api.get<GetProductsResponse>('/products', { params });
     return response.data;
   },

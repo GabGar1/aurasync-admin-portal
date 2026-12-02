@@ -87,7 +87,7 @@ export default function Inventory() {
   const hasFilters = typeFilter !== 'all' || !!debouncedSearch;
 
   return (
-    <div className="page-shell motion-safe:animate-fade-in-up">
+    <div className="page-shell page-fill motion-safe:animate-fade-in-up">
       <PageHeader
         title="Inventário"
         description="Cada entrada e saída de estoque: vendas, cancelamentos e ajustes manuais"
@@ -127,6 +127,7 @@ export default function Inventory() {
         </Select>
       </div>
 
+      <div className="list-frame">
       {isError ? (
         <div className="flex items-center justify-center py-16">
           <Alert variant="destructive" className="w-full max-w-lg">
@@ -198,12 +199,13 @@ export default function Inventory() {
               )}
             </TableBody>
           </Table>
-
-          {data ? (
-            <DataTablePagination page={data.page} limit={data.limit} total={data.total} onPageChange={setPage} onLimitChange={changeLimit} />
-          ) : null}
         </>
       )}
+      </div>
+
+      {data ? (
+        <DataTablePagination page={data.page} limit={data.limit} total={data.total} onPageChange={setPage} onLimitChange={changeLimit} />
+      ) : null}
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogContent>

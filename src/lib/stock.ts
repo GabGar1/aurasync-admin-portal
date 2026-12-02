@@ -1,5 +1,3 @@
-import type { Product } from '@/types';
-
 export function totalStock(variants: Array<{ stock_quantity: number }> | null | undefined): number {
   return variants?.reduce((sum, v) => sum + v.stock_quantity, 0) ?? 0;
 }
@@ -22,12 +20,12 @@ export function stockLevel(quantity: number): StockLevel {
   return 'restock';
 }
 
-export function sortProductsByStock(products: Product[], direction: 'asc' | 'desc'): Product[] {
-  return [...products].sort((a, b) => {
-    const diff = totalStock(a.variants) - totalStock(b.variants);
-    if (diff !== 0) return direction === 'asc' ? diff : -diff;
-    const activeDiff = (b.is_active ? 1 : 0) - (a.is_active ? 1 : 0);
-    if (activeDiff !== 0) return activeDiff;
-    return a.name.localeCompare(b.name, 'pt-BR');
-  });
+/** Ordering the API applies to the whole product list (not just the current page). */
+export type StockSort = 'stock_desc' | 'stock_asc';
+
+/** Clicking the stock column: highest first, then lowest first, then back to the default order. */
+export function nextStockSort(current: StockSort | null): StockSort | null {
+  if (current === null) return 'stock_desc';
+  if (current === 'stock_desc') return 'stock_asc';
+  return null;
 }

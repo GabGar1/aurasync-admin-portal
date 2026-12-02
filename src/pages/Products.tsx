@@ -1,4 +1,4 @@
-import { useState, useMemo, useCallback, Fragment } from "react";
+import { useState, useCallback, Fragment } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { productsApi, getFriendlyError } from "@/services/api";
 import { useWebSocket } from "@/hooks/useWebSocket";
@@ -6,7 +6,7 @@ import { useTableFilters } from "@/hooks/useTableFilters";
 import { useAuth } from "@/hooks/useAuth";
 import { can } from "@/lib/permissions";
 import { formatCurrency } from "@/lib/formatters";
-import { totalStock, sortProductsByStock, stockLevel, variantSummary } from "@/lib/stock";
+import { totalStock, nextStockSort, stockLevel, variantSummary, type StockSort } from "@/lib/stock";
 import { activeBadge } from "@/lib/status";
 import { PageHeader } from "@/components/PageHeader";
 import { StatusBadge } from "@/components/StatusBadge";
@@ -22,7 +22,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Skeleton } from "@/components/ui/skeleton";
 import DataTablePagination from "@/components/DataTablePagination";
-import { Package, Search, ChevronDown, ChevronUp, RefreshCw, AlertTriangle } from "lucide-react";
+import { Package, Search, ChevronDown, ArrowDown, ArrowUp, ArrowUpDown, RefreshCw, AlertTriangle } from "lucide-react";
 
 const stockStyle = {
   ok: { text: 'text-success', dot: 'bg-success', badge: null },
@@ -84,15 +84,23 @@ export default function Products() {
 
   const { page, limit, search, debouncedSearch, filter, setPage, changeSearch, changeLimit, changeFilter } = useTableFilters<{ category: string }>();
   const category = filter?.category ?? 'all';
+  // Applied by the API to the whole list, so the order holds across pages.
+  const [stockSort, setStockSort] = useState<StockSort | null>(null);
+
+  function toggleStockSort() {
+    setStockSort(nextStockSort(stockSort));
+    setPage(1);
+  }
 
   const { data, isLoading, isError, refetch } = useQuery({
-    queryKey: ["products", page, limit, debouncedSearch, category],
+    queryKey: ["products", page, limit, debouncedSearch, category, stockSort],
     queryFn: async () => {
       return productsApi.getAll({
         page,
         limit,
         search: debouncedSearch || undefined,
         category: category !== "all" ? category : undefined,
+        sort: stockSort ?? undefined,
       });
     },
     placeholderData: (previousData) => previousData,
@@ -112,23 +120,6 @@ export default function Products() {
     onError: (error: Error) => toast.error(`Falha ao sincronizar: ${getFriendlyError(error)}`),
   });
 
-  const [stockSort, setStockSort] = useState<'asc' | 'desc' | null>(null);
-
-  function toggleStockSort() {
-    setStockSort((prev) => (prev === null ? 'asc' : prev === 'asc' ? 'desc' : null));
-  }
-
-  const sortedProducts = useMemo(() => {
-    const productsArray = data?.products;
-    if (!productsArray || !Array.isArray(productsArray)) return [];
-    if (stockSort) {
-      return sortProductsByStock(productsArray, stockSort);
-    }
-    return [...productsArray].sort((a, b) => {
-      return (b.is_active ? 1 : 0) - (a.is_active ? 1 : 0);
-    });
-  }, [data, stockSort]);
-
   const [expandedRows, setExpandedRows] = useState<Set<string>>(new Set());
 
   function toggleRow(id: string) {
@@ -140,11 +131,11 @@ export default function Products() {
     });
   }
 
-  const products = sortedProducts;
+  const products = data?.products ?? [];
   const hasFilters = debouncedSearch || category !== "all";
 
   return (
-    <div className="page-shell motion-safe:animate-fade-in-up">
+    <div className="page-shell page-fill motion-safe:animate-fade-in-up">
       <PageHeader
         title="Produtos"
         description="Catálogo, variações e estoque (o estoque é controlado pelo AuraSync)"
@@ -189,7 +180,7 @@ export default function Products() {
         </p>
       </div>
 
-      <div>
+      <div className="list-frame">
         {isError ? (
           <div className="flex items-center justify-center py-16">
             <Alert variant="destructive" className="w-full max-w-lg">
@@ -211,29 +202,35 @@ export default function Products() {
             </p>
           </div>
         ) : (
-          // On phones the table scrolls sideways instead of overlapping columns.
-          <div className="overflow-x-auto">
+          // On phones the frame scrolls sideways instead of overlapping columns.
             <Table className="min-w-[640px] table-fixed">
-              <TableHeader className="bg-background">
+              <TableHeader>
                 <TableRow>
                   <TableHead className="w-10"><span className="sr-only">Expandir variações</span></TableHead>
                   <TableHead>Produto</TableHead>
                   <TableHead className="w-[18%]">Categoria</TableHead>
                   <TableHead className="w-[13%]">Situação</TableHead>
-                  <TableHead className="w-[17%]">
+                  <TableHead
+                    className="w-[17%]"
+                    aria-sort={stockSort === "stock_desc" ? "descending" : stockSort === "stock_asc" ? "ascending" : "none"}
+                  >
                     <button
                       type="button"
-                      className="flex items-center gap-1 hover:text-foreground"
+                      className={`-ml-2 inline-flex items-center gap-1 rounded-md px-2 py-1 transition-colors hover:bg-accent/60 hover:text-foreground ${stockSort ? "text-foreground" : ""}`}
                       onClick={toggleStockSort}
-                      aria-label="Ordenar por estoque"
-                      aria-pressed={stockSort !== null}
-                      title={stockSort ? "Clique para limpar a ordenação" : "Clique para ordenar por estoque"}
+                      title={
+                        stockSort === "stock_desc" ? "Maior estoque primeiro (clique para inverter)"
+                          : stockSort === "stock_asc" ? "Menor estoque primeiro (clique para limpar)"
+                            : "Ordenar por estoque"
+                      }
                     >
                       Estoque
-                      {stockSort ? (
-                        stockSort === "asc" ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />
+                      {stockSort === "stock_asc" ? (
+                        <ArrowUp className="h-3.5 w-3.5" />
+                      ) : stockSort === "stock_desc" ? (
+                        <ArrowDown className="h-3.5 w-3.5" />
                       ) : (
-                        <ChevronDown className="h-3.5 w-3.5 text-muted-foreground/50" />
+                        <ArrowUpDown className="h-3.5 w-3.5 opacity-50" />
                       )}
                     </button>
                   </TableHead>
@@ -348,7 +345,6 @@ export default function Products() {
                 )))}
             </TableBody>
           </Table>
-        </div>
         )}
       </div>
 

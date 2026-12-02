@@ -41,7 +41,7 @@ export default function Customers() {
   }
 
   return (
-    <div className="page-shell motion-safe:animate-fade-in-up">
+    <div className="page-shell page-fill motion-safe:animate-fade-in-up">
       <PageHeader
         title="Clientes"
         description="Base de clientes montada a partir dos pedidos"
@@ -64,7 +64,7 @@ export default function Customers() {
         />
       </div>
 
-      <div>
+      <div className="list-frame">
         {isError ? (
           <div className="flex items-center justify-center py-16">
             <Alert variant="destructive" className="w-full max-w-lg">
